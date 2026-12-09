@@ -1,0 +1,25 @@
+# Compilados
+build/
+build-pc/
+*.elf
+*.nro
+*.nacp
+*.o
+*.a
+# (pero sí las librerías precompiladas que usa el Makefile)
+!nxengine/Libs/hactool/lib/libhactool.a
+!nxengine/Libs/mbedtls/lib/*.a
+*.d
+nxengine/Libs/hactool/release/
+
+# Módulo de portadas: librerías descargadas (1.3 GB) y salida
+sysmodule/lib/libnx/
+sysmodule/lib/ams/
+sysmodule/build/
+sysmodule/out/
+
+# Referencias de terceros (se clonan aparte)
+ref/
+
+# Restos viejos
+old/

@@ -1,0 +1,9 @@
+build/
+out/
+lib/ams/
+*.elf
+*.nso
+*.npdm
+*.nsp
+*.map
+toolbox.json
