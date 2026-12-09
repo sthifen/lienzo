@@ -1,63 +1,29 @@
-![2025121622130700-68C370F3B4A0DB855DFC57E1427942CF (1)](https://github.com/user-attachments/assets/954bedf0-7081-4b3a-9c81-287893aa2682)
+# Lienzo Portadas (experimental)
 
-![2025121622130700-68C370F3B4A0DB855DFC57E1427942CF](https://github.com/user-attachments/assets/99c10818-1d18-4fef-bd06-cfc0e616c647)
+Módulo del sistema para poner **portadas y nombres personalizados por juego** en el Menú HOME. Es un fork de [sys-icon](https://github.com/eradicatinglove/sys-icon) (GPL-2.0), con estos cambios:
 
-# sys-icon
+- **Nunca hace tronar la consola.** Si no logra interceptar un servicio, lo anota y sigue. sys-icon abortaba con `std::abort() (0xffe)`.
+- Escribe un registro en `sdmc:/lienzo-portadas.txt`, con los programas en ejecución si falla el registro.
+- Tiene su propio ID, `00FF4C69656E7A00`, así que no choca con sys-icon.
 
-`sys-icon` is an Atmosphère **sysmodule** for Nintendo Switch that intercepts  
-`ns:GetApplicationControlData` to provide **modified application metadata**
-(such as icons and names) **at runtime**.
+## Archivos por juego
 
-It is intended for **homebrew tools, launchers, and the Nintendo HOME menu**.
+En `atmosphere/contents/<ID del juego>/`:
 
----
+| Archivo | Contenido |
+|---|---|
+| `icon.jpg` | 256×256, JPEG no progresivo, menos de 128 KB |
+| `icon174.jpg` | 174×174 |
+| `config.ini` | `[override_nacp]` con `name=` y `author=` |
 
-## ✅ What sys-icon CAN do
+## Limitación conocida
 
-- Override application **icons and names at runtime**
-- Works on **firmware 23.0.1 and under**
-- Works with **latest Atmosphère**
-- Changes are visible on the **Nintendo HOME menu**
-- Works with **homebrew launchers and tools**
-- Does **not** modify installed game files
-- Does **not** require reinstalling games
+Solo un programa puede interceptar `ns:am2`, que es el servicio que usa el HOME para pedir las portadas. Algunos Atmosphère modificados, como **Nexus Atmosphere**, ya lo ocupan. Con ellos este módulo arranca, pero no cambia nada. Con el Atmosphère oficial no hay conflicto.
 
----
-
-## ❌ What sys-icon CANNOT do
-
-- Work with NXThemes
-- Modify installed NSP / NCA files
-
----
-
-## 📍 Where changes are visible
-
-| Location | Icon override |
-|----------|---------------|
-| HOME menu | ✅ Yes |
-| Sphaira | ✅ Yes |
-| Homebrew tools | ✅ Yes |
-
----
-
-## 🛠 Requirements
-
-- Nintendo Switch with custom firmware
-- Atmosphère (latest recommended)
-- Firmware **23.0.1 or below**
-
----
-
-## 🔧 How to build
-
-Make sure `devkitA64` is installed.
-
-### Clone the repository
+## Compilar
 
 ```bash
-git clone https://github.com/eradicatinglove/sys-icon.git
-cd sys-icon
-make clean
-make FEAT_ALL="Y" TOGL_LOGGING="Y"
+./build.sh   # descarga y compila libnx y libstratosphere (Atmosphère 1.12.2); necesita podman
 ```
+
+Antes de compilar hay que poner las librerías: `git clone https://github.com/switchbrew/libnx lib/libnx` y la carpeta `libraries` de Atmosphère 1.12.2 en `lib/ams/libraries`. La salida queda en `out/atmosphere/contents/00FF4C69656E7A00/`.
